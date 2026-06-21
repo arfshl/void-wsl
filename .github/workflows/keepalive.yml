@@ -16,6 +16,7 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
+    - uses: actions/checkout@v7
 
     - name: Keepalive - Update Dummy Timestamp
       run: |
@@ -24,6 +25,6 @@ jobs:
         git config user.email "github-actions[bot]@users.noreply.github.com"
         git config user.name "github-actions[bot]"
         
-        git add keepalive.txt
+        git add keepalive
         git commit -m "chore: automated keepalive [$(date '+%Y-%m-%d')]" || true
         git push
