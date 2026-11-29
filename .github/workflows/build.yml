@@ -18,6 +18,11 @@ permissions:
 jobs:
   build-amd64:
     runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        arch: [amd64]
+    env:
+      ARCH: ${{ matrix.arch }}
     outputs:
       RELEASE: ${{ steps.start_build.outputs.RELEASE }}
     steps:
@@ -36,7 +41,11 @@ jobs:
 
   build-arm64:
     runs-on: ubuntu-latest
-    steps:
+    strategy:
+      matrix:
+        arch: [arm64]
+    env:
+      ARCH: ${{ matrix.arch }}
       - name: Set up QEMU
         uses: docker/setup-qemu-action@v4
       - name: Checkout Repository
